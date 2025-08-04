@@ -1,0 +1,49 @@
+services:
+  server:
+    build:
+      context: .
+      target: release
+    # environment:
+    #   NODE_ENV: production
+    ports:
+      - 4000:4000
+    env_file:
+      - .env.local
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+  mongodb:
+    image: mongo:latest
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=myuser
+      - MONGO_INITDB_ROOT_PASSWORD=mypassword
+      - MONGO_INITDB_DATABASE=services
+    ports:
+      - "27017:27017"
+#   db:
+#     image: mongo:latest
+#     restart: always
+#     # user: postgres
+#     # secrets:
+#     #   - db-password
+#     volumes:
+#       - db-data:/var/lib/postgresql/data
+#     ports:
+#       - "27017:27017"
+#     environment:
+#       - POSTGRES_DB=example
+#       - POSTGRES_PASSWORD_FILE=/run/secrets/db-password
+#     expose:
+#       - 5432
+#     healthcheck:
+#       test: [ "CMD", "pg_isready" ]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 5
+# volumes:
+#   db-data:
+# secrets:
+#   db-password:
+#     file: db/password.txt
+
